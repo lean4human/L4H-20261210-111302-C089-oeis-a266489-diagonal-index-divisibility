@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-based series includes the constant coefficient, in agreement with the first component of OFFSET 0,3.",
+      "clause": "integer-ordinary-series",
+      "conclusion": "The consequent concerns coeff n A of this same series, as required by the original C1.",
+      "definitions": "A formal power series over the integers has coefficient a(j) in every natural degree j, including zero.",
+      "dependencies": "PowerSeries and coeff come from Mathlib. OEIS NAME, OFFSET and EXAMPLE determine the intended generating-function convention.",
+      "hypotheses": "The normalization and diagonal tests are the subsequent hypotheses on this ambient series.",
+      "nonvacuity": "The generating_equation at the identity exponent provides a series in the stated domain satisfying the hypotheses.",
+      "quantifiers": "Lean quantifies over each formal integer series A before imposing the source conditions.",
+      "scope_and_credit": "This binder presents Hanna’s A266489 series by its hypotheses, and the pinned uniqueness theorem identifies the particular normalized object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization supplies degrees zero and one, and the first diagonal constraint is at degree two.",
+      "clause": "initial-coefficients",
+      "conclusion": "C1 applies to the normalized input when both of these conditions and every diagonal condition hold.",
+      "definitions": "The degree-zero value is the constant term and the degree-one value is the coefficient of x.",
+      "dependencies": "Mathlib coefficient extraction interprets the first two terms exactly as specified in OEIS EXAMPLE and PROG.",
+      "hypotheses": "Both implications require value one, in agreement with the expansion 1 + x + 2*x^2 and the PROGRAM seed [1, 1].",
+      "nonvacuity": "The first two conjuncts of the pinned generating_equation prove both normalizations for the constructed series.",
+      "quantifiers": "Both initial coefficients are fixed for each A quantified over in the preceding binder.",
+      "scope_and_credit": "Both initial values describe the source series shared by Hanna’s C1 and C2. The conclusion here is C1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The notation works in degrees zero and one, whose coefficients of A are fixed by the normalizations.",
+      "clause": "coefficient-extraction",
+      "conclusion": "The defining equation sets this extracted integer to zero for every tested degree.",
+      "definitions": "The symbol [x^m] takes the coefficient in degree m of the composed series, which is the argument of coeff m.",
+      "dependencies": "Mathlib supplies coeff on formal series, and OEIS NAME places the degree-m extraction outside the composition.",
+      "hypotheses": "The same m selects the coefficient and indexes the exponent in the series used for substitution.",
+      "nonvacuity": "The pinned generating_equation gives these extracted coefficients equal to zero at all tested indices.",
+      "quantifiers": "In the diagonal hypothesis the coefficient operator is applied for each natural m above one.",
+      "scope_and_credit": "Hanna’s NAME and EXAMPLE describe the diagonal of the table of substituted coefficients for this particular series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is at least two for the diagonal test. The zero constant term of the inner series follows from X at any natural exponent.",
+      "clause": "formal-inverse-and-substitution",
+      "conclusion": "The displayed composition uses A as the outer function and x times the m-th power of its inverse as input.",
+      "definitions": "The unit inverse of A is invOfUnit A 1 when its constant coefficient is one. Multiplication by X makes the inner series have constant term zero.",
+      "dependencies": "Mathlib supplies X, invOfUnit and subst. The upstream module uses the coefficient-zero condition to obtain the inverse identity.",
+      "hypotheses": "The earlier coeff 0 A = 1 supplies the unit condition. The factor X supplies the zero constant term needed for formal substitution.",
+      "nonvacuity": "The generating_equation uses the same inverse and substitution on the existing normalized integer series.",
+      "quantifiers": "The same series A is used as the outer series and in the inner inverse for every degree m tested.",
+      "scope_and_credit": "This formal interpretation implements the denominator in Hanna’s NAME and keeps the coefficient ring equal to the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first constrained diagonal entry has degree two, and the table illustrates that the first two entries are excluded.",
+      "clause": "vanishing-diagonal",
+      "conclusion": "The diagonal coefficient equals zero for each allowed m. The value and the equality agree with NAME.",
+      "definitions": "Degree m and exponent m are linked in every diagonal entry of the substituted series.",
+      "dependencies": "Mathlib formal substitution supplies the operation and the pinned uniqueness theorem takes exactly the frozen hypotheses at the identity exponent.",
+      "hypotheses": "This entire family of equalities is a hypothesis on A in C1, together with the two normalization conditions.",
+      "nonvacuity": "The pinned generating_equation instantiated with the identity exponent satisfies all these zero equalities simultaneously.",
+      "quantifiers": "All integer m greater than one correspond exactly to all natural m with 1 < m. NAME calls this bound variable n.",
+      "scope_and_credit": "The degree equals the exponent for A266489. The cross-referenced sequences with different exponents have distinct generating equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed case n = 1 holds by divisibility by one. Index zero remains outside the conclusion.",
+      "clause": "c1-positive-index-divisibility",
+      "conclusion": "The index is the divisor and coeff n A is the dividend. The affirmative C1 proposition is universal at all positive indices.",
+      "definitions": "The natural index is cast to the integers to divide the integer coefficient a(n).",
+      "dependencies": "Mathlib supplies integer divisibility. The proof wrapper rewrites with generating_unique and agreement_a266489 and then applies the pinned C1 theorem.",
+      "hypotheses": "The consequent is conditioned on the two initial coefficients and the full diagonal vanishing hypothesis for the same A.",
+      "nonvacuity": "The pinned construction and uniqueness give a matching series, and the C1 theorem covers every positive index in this series.",
+      "quantifiers": "The positive integer indices in the C1 question are exactly the naturals n admitted by 1 ≤ n.",
+      "scope_and_credit": "Hanna states C1 in COMMENTS and names A268293 as its quotient. TrureTuring supplies the subsequent proof and C2 has a separate formal declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10d8888daa9f5cbfb2d9d83bc70e42fb4acd39d79f61f7b52a0fe7d559ec84d2",
+  "repository": "lean4human/L4H-20261210-111302-C089-oeis-a266489-diagonal-index-divisibility",
+  "reviewer_operation": "site-review-u4us-gmWVsxwZxlIr2cbBVMai8_xDDWPezVH59zm1PI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A266489 NAME supplies the degree-indexed vanishing equation, OFFSET and EXAMPLE supply zero-based integer coefficients and the two initial values, and COMMENTS C1 gives the full positive-index divisibility assertion. The frozen target retains each ingredient with the same ring, exponent, coefficient, bounds and divisibility direction. The unit inverse and zero-constant substitution explain the source notation. A268293 names the quotient in C1, and the separate C2 evenness assertion has its own target. The pinned generating equation and uniqueness justify the use of a universal specification of the normalized series.",
+  "source_digest": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这条猜想指出，由对角系数为零的条件生成的数列，每个正下标处的系数都被下标整除。相应的商组成整数数列 OEIS A268293。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero and degree-one coefficients are prescribed. The diagonal equation starts at m = 2. C1 starts at n = 1, where the divisor one makes the instance true, and excludes divisor zero.",
+        "correspondence": {
+          "conclusion": "For every natural n with 1 ≤ n, the integer cast of n divides coeff n A. This preserves the stated direction of n dividing a(n).",
+          "correspondence": "The NAME uses n as the diagonal index and Lean calls it m. The degree and exponent agree. The defined generating series at the identity exponent satisfies the assumptions and generating_unique identifies every qualifying A with it.",
+          "definitions": "A is the zero-based ordinary series over the integers, and a(j) is its degree-j coefficient. Coefficient extraction and substitution in README correspond to coeff and PowerSeries.subst. With constant coefficient one the denominator uses the unit inverse invOfUnit A 1.",
+          "hypotheses": "The first two integer coefficients equal one. In every natural degree m greater than one, the m-th coefficient of the series obtained by substituting x times the m-th power of the formal inverse is zero.",
+          "reviewer": "site-review-u4us-gmWVsxwZxlIr2cbBVMai8_xDDWPezVH59zm1PI",
+          "scope": "The target covers unbounded C1 for A266489. A268293 names the quotient attached to C1. The separately stated C2 is evenness of the coefficients from index two and has its own target and declaration.",
+          "source_statement": "OEIS A266489, COMMENTS under CONJECTURES, C1, says that n divides a(n) for n at least one and names the corresponding quotient A268293. NAME gives the vanishing equation and EXAMPLE gives the initial coefficients."
+        },
+        "dependencies": "The frozen target imports Mathlib. The solution uses TrureTuring generating_unique, agreement_a266489 and the C1 declaration, with construction and uniqueness checked textually at the pinned commit. The OEIS examples and PARI recurrence document the intended series.",
+        "domains": "The ambient ring is the integers and formal series degrees are naturals starting at zero. The displayed integer quantifiers m > 1 and n ≥ 1 are equivalent to the bounded natural quantifiers in Lean.",
+        "evidence": {
+          "audit_sha256": "9a52aa1d985855be1feea212a9013c182e29047e14cba80dedae75c381fedcdd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10d8888daa9f5cbfb2d9d83bc70e42fb4acd39d79f61f7b52a0fe7d559ec84d2"
+        },
+        "nonvacuity": "At the identity exponent the pinned generating_equation gives a normalized integer series meeting all diagonal equations. The pinned generating_unique identifies any series with those hypotheses with that series.",
+        "preparer": "site-publication-17abcff31f720f4b64a4eef6e9a2d4da87693ea7",
+        "reviewer": "site-review-u4us-gmWVsxwZxlIr2cbBVMai8_xDDWPezVH59zm1PI",
+        "source_sha256": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0",
+        "target_digest": "c08f8fd303263c282a2fad3e701830a554d306acea1dfe360215f6336e2c74bc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "17abcff31f720f4b64a4eef6e9a2d4da87693ea7",
         "sha256": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c08f8fd303263c282a2fad3e701830a554d306acea1dfe360215f6336e2c74bc"
     }
   }

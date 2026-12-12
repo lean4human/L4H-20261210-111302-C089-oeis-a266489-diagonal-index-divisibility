@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A(x)=\\sum_{j\\ge 0} a(j)x^j\\in\\mathbb{Z}[[x]]$",
+      "id": "integer-ordinary-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "initial-coefficients",
+      "lean_fragment": "coeff 0 A = 1 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^m]$ extracts the coefficient of $x^m$.",
+      "id": "coefficient-extraction",
+      "lean_fragment": "coeff m (A.subst (X * invOfUnit A 1 ^ m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $A(0)=1$, the expression $x/A(x)^m$ means $x(A(x)^{-1})^m$ in formal power series and has zero constant term, so it can be substituted into $A$.",
+      "id": "formal-inverse-and-substitution",
+      "lean_fragment": "A.subst (X * invOfUnit A 1 ^ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^m]A\\!\\left(\\frac{x}{A(x)^m}\\right)=0\n\\qquad\\text{for every integer }m>1.\n$$",
+      "id": "vanishing-diagonal",
+      "lean_fragment": "∀ m : ℕ, 1 < m → coeff m (A.subst (X * invOfUnit A 1 ^ m)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $n\\mid a(n)$ for every integer $n\\ge 1$?",
+      "id": "c1-positive-index-divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17abcff31f720f4b64a4eef6e9a2d4da87693ea7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over integer formal power series satisfying the two initial conditions and every diagonal vanishing equation above degree one. It expresses the C1 conclusion by integer divisibility at every positive index. The fixed generating-series theorems identify this specification with the OEIS series.",
+      "credit": "Paul D. Hanna is credited for OEIS A266489 and its C1 conjecture. The AUTHOR field dates the entry to February 7, 2016. TrureTuring supplies the later formal result through DiagonalVanishingIndexDivisibility.hanna_conjecture_a266489 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The zero diagonal singles out the ordinary integer generating series for OEIS A266489 after fixing its first two coefficients. Clause C1 asks whether dividing each coefficient by its positive index gives an integer, the quotient recorded in A268293.",
+      "statement": "Let $A(x)=\\sum_{j\\ge 0} a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and\n$$\n[x^m]A\\!\\left(\\frac{x}{A(x)^m}\\right)=0\n\\qquad\\text{for every integer }m>1.\n$$\nThe coefficients of this normalized series form OEIS A266489. Is $n\\mid a(n)$ for every integer $n\\ge 1$?",
+      "title": "Hanna’s index-divisibility conjecture for OEIS A266489 (C1)"
+    },
+    "zh": {
+      "contribution": "Lean 命题对所有满足两项初值和各个大于一次的对角零系数方程的整数形式幂级数作全称量化，结论是每个正下标都整除其系数。固定上游的生成方程及唯一性将该刻画与原数列对应。",
+      "credit": "OEIS A266489 及其 C1 猜想归于 Paul D. Hanna。AUTHOR 栏所载条目日期为 2016 年 2 月 7 日。TrureTuring 在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 DiagonalVanishingIndexDivisibility.hanna_conjecture_a266489 提供后续形式化结果。",
+      "motivation": "固定前两个系数后，对角系数为零的方程确定 OEIS A266489 的整数普通生成级数。原文 C1 询问每个正下标是否整除相应系数，所得的商见伴随数列 A268293。",
+      "statement": "设 $A(x)=\\sum_{j\\ge 0} a(j)x^j\\in\\mathbb{Z}[[x]]$，满足 $a(0)=a(1)=1$，且对每个整数 $m>1$ 都有\n$$\n[x^m]A\\!\\left(\\frac{x}{A(x)^m}\\right)=0.\n$$\n这个满足指定初值的级数的系数组成 OEIS A266489。问对每个整数 $n\\ge 1$，是否都有 $n\\mid a(n)$？",
+      "title": "Hanna 的 OEIS A266489 下标整除猜想（C1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111302-C089-oeis-a266489-diagonal-index-divisibility",
+  "review_scope": {
+    "boundary_cases": "The degree-zero and degree-one coefficients are prescribed. The diagonal equation starts at m = 2. C1 starts at n = 1, where the divisor one makes the instance true, and excludes divisor zero.",
+    "correspondence": {
+      "conclusion": "For every natural n with 1 ≤ n, the integer cast of n divides coeff n A. This preserves the stated direction of n dividing a(n).",
+      "correspondence": "The NAME uses n as the diagonal index and Lean calls it m. The degree and exponent agree. The defined generating series at the identity exponent satisfies the assumptions and generating_unique identifies every qualifying A with it.",
+      "definitions": "A is the zero-based ordinary series over the integers, and a(j) is its degree-j coefficient. Coefficient extraction and substitution in README correspond to coeff and PowerSeries.subst. With constant coefficient one the denominator uses the unit inverse invOfUnit A 1.",
+      "hypotheses": "The first two integer coefficients equal one. In every natural degree m greater than one, the m-th coefficient of the series obtained by substituting x times the m-th power of the formal inverse is zero.",
+      "reviewer": "site-review-u4us-gmWVsxwZxlIr2cbBVMai8_xDDWPezVH59zm1PI",
+      "scope": "The target covers unbounded C1 for A266489. A268293 names the quotient attached to C1. The separately stated C2 is evenness of the coefficients from index two and has its own target and declaration.",
+      "source_statement": "OEIS A266489, COMMENTS under CONJECTURES, C1, says that n divides a(n) for n at least one and names the corresponding quotient A268293. NAME gives the vanishing equation and EXAMPLE gives the initial coefficients."
+    },
+    "dependencies": "The frozen target imports Mathlib. The solution uses TrureTuring generating_unique, agreement_a266489 and the C1 declaration, with construction and uniqueness checked textually at the pinned commit. The OEIS examples and PARI recurrence document the intended series.",
+    "domains": "The ambient ring is the integers and formal series degrees are naturals starting at zero. The displayed integer quantifiers m > 1 and n ≥ 1 are equivalent to the bounded natural quantifiers in Lean.",
+    "nonvacuity": "At the identity exponent the pinned generating_equation gives a normalized integer series meeting all diagonal equations. The pinned generating_unique identifies any series with those hypotheses with that series.",
+    "preparer": "site-publication-17abcff31f720f4b64a4eef6e9a2d4da87693ea7",
+    "reviewer": "site-review-u4us-gmWVsxwZxlIr2cbBVMai8_xDDWPezVH59zm1PI",
+    "source_sha256": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0",
+    "target_digest": "c08f8fd303263c282a2fad3e701830a554d306acea1dfe360215f6336e2c74bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A266489, COMMENTS under “CONJECTURES”, (C1), “n divides a(n) for n>=1”. See NAME for the vanishing equation and EXAMPLE for the initial coefficients.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s entry states (C1) as a conjecture. TrureTuring proves the full positive-index assertion in D5.S1.Recurrence.Residue.DiagonalVanishingIndexDivisibility.hanna_conjecture_a266489 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The generating equation and uniqueness identify the series, and agreement_a266489 identifies its coefficients with those in the theorem.",
+    "revision": "17abcff31f720f4b64a4eef6e9a2d4da87693ea7",
+    "sha256": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0"
+  },
+  "source_digest": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0",
+  "sources": {
+    "README.md": {
+      "sha256": "bb83bdf17d21c1503e80fdcd7b62692fb14e08782cc495f7d12b8b132a822dc0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    coeff 0 A = 1 →\n    coeff 1 A = 1 →\n    (∀ m : ℕ, 1 < m → coeff m (A.subst (X * invOfUnit A 1 ^ m)) = 0) →\n    ∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "c08f8fd303263c282a2fad3e701830a554d306acea1dfe360215f6336e2c74bc"
+  },
+  "target_id": "proposition"
+}
